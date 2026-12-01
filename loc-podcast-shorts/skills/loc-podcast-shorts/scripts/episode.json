@@ -1,0 +1,16 @@
+{
+  "brand": "Loc Cao",
+  "series": "VÔ DỤNG 2030",
+  "episode": "EP.01",
+  "brand_y": 104,
+  "thumb": {
+    "part_label": "PART 01",
+    "total_parts": 5,
+    "accent": "red",
+    "kicker": "80% CÔNG VIỆC BỊ TỰ ĐỘNG HÓA",
+    "lines": ["AI LÀM HẾT", "VIỆC CỦA BẠN,", "CÒN CẦN BẠN?"],
+    "colors": ["white", "white", "yellow"],
+    "sub": "Học dùng AI hay đứng yên chờ bị thay thế?",
+    "bg_image": null
+  }
+}

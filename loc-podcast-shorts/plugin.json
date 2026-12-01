@@ -1,0 +1,13 @@
+{
+  "name": "loc-podcast-shorts",
+  "displayName": "Loc Cao Podcast Shorts",
+  "version": "2.2.0",
+  "description": "Studio tự động hóa sản xuất video ngắn podcast-motion CHỈ DỌC 9:16 (1080×1920, không 16:9) cho kênh Loc Cao (series Vô Dụng 2030): tự tìm số liệu kiểm chứng không trùng series_ledger.json, tự tìm & gắn ảnh thật editorial (fetch_broll.py), khung lập luận nhân-quả & hook tâm lý sắc bén, kiểm lỗi tự động (lint_beats.py), chữ chạy nổi từng từ, 8 bộ data-viz studio, 3 preset nhạc gốc + SFX điện ảnh, VieNeu-TTS v3 Turbo cục bộ và lệnh dựng trọn gói 1 bước (build_episode.py) kèm đồng bộ Google Drive.",
+  "logo": "assets/logo.svg",
+  "author": "Loc Cao",
+  "suggestedPrompts": [
+    "Dùng loc-podcast-shorts làm tập mới (chỉ 9:16): đề xuất 3 Hook A/B/C, tra số liệu không trùng series_ledger, viết kịch bản 50% giải pháp và dựng trọn gói bằng build_episode.py",
+    "Chạy lint_beats.py kiểm tra lỗi đọc TTS / văn AI / trùng số liệu rồi build_episode.py với nhạc tech_pulse và đẩy lên Google Drive",
+    "Dựng lại tập cũ lên đồ họa v2.1 có chữ chạy nổi từng từ, nền lưới kiến trúc và nhạc nền mới"
+  ]
+}
