@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Loccao102/VideoSkills/shared/content-ledger.schema.json",
+  "title": "VideoSkills Shared Content Ledger Entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "content_id", "channel", "format", "source_type", "parent_episode_id",
+    "topic", "angle", "thesis", "key_evidence", "narrative_fingerprint",
+    "language", "status", "created_at", "published_at"
+  ],
+  "properties": {
+    "content_id": { "type": "string", "minLength": 1 },
+    "channel": { "enum": ["mindbull", "bo-hoc-tam-ly"] },
+    "format": { "enum": ["longform", "short"] },
+    "source_type": { "enum": ["original", "independent", "longform_derived"] },
+    "parent_episode_id": { "type": ["string", "null"] },
+    "topic": { "type": "string", "minLength": 1 },
+    "angle": { "type": "string", "minLength": 1 },
+    "thesis": { "type": "string", "minLength": 1 },
+    "key_evidence": { "type": "array", "items": { "type": "string" } },
+    "narrative_fingerprint": { "type": "array", "items": { "type": "string" } },
+    "language": { "enum": ["en", "vi"] },
+    "status": { "enum": ["idea", "researched", "scripted", "produced", "published", "cancelled"] },
+    "created_at": { "type": "string", "format": "date-time" },
+    "published_at": { "type": ["string", "null"], "format": "date-time" },
+    "overlap_note": { "type": ["string", "null"] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "source_type": { "const": "longform_derived" } } },
+      "then": {
+        "properties": { "format": { "const": "short" }, "parent_episode_id": { "type": "string", "minLength": 1 } }
+      }
+    },
+    {
+      "if": { "properties": { "source_type": { "const": "independent" } } },
+      "then": {
+        "properties": { "format": { "const": "short" }, "parent_episode_id": { "type": "null" } }
+      }
+    },
+    {
+      "if": { "properties": { "source_type": { "const": "original" } } },
+      "then": {
+        "properties": { "format": { "const": "longform" }, "parent_episode_id": { "type": "null" } }
+      }
+    }
+  ]
+}
