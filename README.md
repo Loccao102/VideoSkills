@@ -29,6 +29,10 @@ Chi tiết: [`bo-hoc-tam-ly-longform/SKILL.md`](./bo-hoc-tam-ly-longform/SKILL.m
 
 ## Cài đặt nhanh
 
+# Shared coordination contract (install alongside both Skills)
+Copy-Item -Recurse -Force ".\\shared" "$env:USERPROFILE\\.agents\\skills\\shared"
+
+
 ```powershell
 # Cài skill bo-hoc-tam-ly (Shorts 9:16) vào thư mục .agents/skills
 Copy-Item -Recurse -Force ".\bo-hoc-tam-ly" "$env:USERPROFILE\.agents\skills\bo-hoc-tam-ly"
