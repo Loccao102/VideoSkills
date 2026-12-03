@@ -39,3 +39,12 @@ Copy-Item -Recurse -Force ".\bo-hoc-tam-ly-longform" "$env:USERPROFILE\.agents\s
 # Cài plugin loc-podcast-shorts vào Antigravity plugins
 Copy-Item -Recurse -Force ".\loc-podcast-shorts" "$env:USERPROFILE\.gemini\config\plugins\loc-podcast-shorts"
 ```
+
+
+## Shared Content Coordination
+
+The two channel Skills coordinate through a shared content contract and JSONL ledger:
+- [Shared Content Contract](./shared/CONTENT-CONTRACT.md)
+- [Content Ledger JSON Schema](./shared/content-ledger.schema.json)
+
+Runtime ledger location: `e:/Video/content-ledger/content-ledger.jsonl`. Both Skills consult it before planning and update it as content is scripted, produced, and published. Shorts have two valid sources: independent standalone ideas and intentional chapter/beat slices from Long-form. The Long-form-derived slicing pipeline remains enabled.
