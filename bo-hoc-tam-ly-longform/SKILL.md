@@ -101,3 +101,21 @@ python e:/Video/pipeline/longform_pipeline.py <slug> --lang en --shorts-only
 # 5. Publish to Google Drive split by channel folder (MindBull & Bò Học Tâm Lý) — ONLY when user confirms
 python e:/Video/pipeline/publish_longform_drive.py <slug>
 ```
+
+
+---
+
+## Shared Content Coordination (Mandatory)
+
+Before choosing a Long-form topic or creating Shorts, read `../shared/CONTENT-CONTRACT.md` and `../shared/content-ledger.schema.json`. Read the shared JSONL ledger at `e:/Video/content-ledger/content-ledger.jsonl` when available, alongside the existing Long-form episode folders.
+
+This Skill owns:
+1. Original bilingual Long-form episodes for MindBull and Bò Học Tâm Lý.
+2. **Shorts intentionally derived from those Long-form episodes. Keep the current `shortClips[]`, `sliceFromChapter`, `skipShort`, FFmpeg timeline slicing, and zero-re-TTS/zero-re-ASR pipeline. Do not remove or disable it.**
+3. Independent MindBull Shorts when explicitly planned as standalone content; these must be researched and scripted independently, not copied or condensed from Long-form.
+
+Register each Long-form with `format: "longform"`, `source_type: "original"`, and a stable `content_id`. Register each extracted Short as a separate `format: "short"`, `source_type: "longform_derived"`, with `parent_episode_id` set to its parent Long-form `content_id`. Register any independent MindBull Short with `source_type: "independent"` and a null parent.
+
+Before choosing Long-form topics, check independent Shorts already in the ledger. A related broad topic may be expanded into Long-form only when the long episode adds meaningful research, narrative, and depth; record the relationship in `overlap_note`. Check independent Shorts against existing Long-form and all Shorts. Derived Shorts are intentional reuse of their own parent and must not be treated as accidental duplicates.
+
+If the shared ledger is missing, disclose that cross-Skill deduplication could not be verified and use the existing local Long-form history as a partial check. Follow `../shared/CONTENT-CONTRACT.md` for all overlap decisions.
