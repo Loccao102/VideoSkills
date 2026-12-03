@@ -165,3 +165,16 @@ Use this skill whenever the user wants to plan, write, illustrate, lip-sync, QA,
 - Requires Windows environment with Python (`sherpa_onnx`, `numpy`, `scipy`, `PIL`), Node.js/Remotion 4, FFmpeg, and the cached Sherpa-ONNX Vietnamese model under `C:/Users/This PC/.cache/loc-podcast-shorts/`.
 - Audio tracks are verified instrumentally (`ebur128`, ASR token timestamps, frame stills); the agent cannot listen to rendered MP4s by ear, so the user must perform final human listening before `"chốt tập"`.
 - Google Drive publishing requires the official `gdrive` plugin CLI to remain authenticated; shared project API bursts may trigger temporary rate-limit backoff retries.
+
+
+---
+
+## Shared Content Coordination (Mandatory)
+
+Before choosing or writing any new independent Short, read `../shared/CONTENT-CONTRACT.md` and `../shared/content-ledger.schema.json`. Read the shared JSONL ledger at `e:/Video/content-ledger/content-ledger.jsonl` when available, in addition to this Skill's existing `e:/Video/episodes/` history and `series_ledger.json`.
+
+This Skill owns **independent Vietnamese Shorts** for Bò Học Tâm Lý. Register each scripted/produced episode with `channel: "bo-hoc-tam-ly"`, `format: "short"`, `source_type: "independent"`, and `parent_episode_id: null`. Include its topic, angle, thesis, evidence, narrative fingerprint, language, and status. Update the shared ledger after production and publication.
+
+Check candidates against Long-form and Shorts across both channels. Reusing a broad topic is allowed only when the central thesis, narrative/example, evidence emphasis, and viewer takeaway are materially different. Do not create a condensed rewrite or translation of an existing Long-form. Long-form-derived Shorts remain owned and registered by the Long-form Skill; do not disable or replace that workflow.
+
+If the shared ledger is missing, disclose that cross-Skill deduplication could not be verified and use the existing local episode/series history as a partial check. Follow `../shared/CONTENT-CONTRACT.md` as the source of truth for all overlap decisions.
